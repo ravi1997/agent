@@ -8,7 +8,7 @@ from pathlib import Path
 AGENT_ROOT = Path(__file__).parent.absolute()
 PROMPTS_DIR = AGENT_ROOT / "prompts"
 STATE_DIR = AGENT_ROOT / "agent" / "09_state"
-MANIFEST_FILE = AGENT_ROOT / "AGENT_MANIFEST.md"
+MANIFEST_FILE = AGENT_ROOT / "agent" / "AGENT_MANIFEST.md"
 
 def load_file(path):
     if not path.exists():
