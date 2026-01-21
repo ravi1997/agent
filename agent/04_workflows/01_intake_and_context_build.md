@@ -27,7 +27,7 @@ Standardized discovery process to transform a vague USER_REQUEST into a clear, s
     - Target Environment.
     - Security Requirements.
     - Performance Constraints.
-6. **State Initialization**: REQUIRED Update to `agent/09_state/PROJECT_STATE.md` with status: "BOOTSTRAP".
+6. **State Initialization**: Update state to "BOOTSTRAP".
 
 ## Failure Modes & Recovery
 
@@ -37,6 +37,12 @@ Standardized discovery process to transform a vague USER_REQUEST into a clear, s
 ## Required Gates
 
 - `agent/12_checks/checklists/intake_checklist.md` (Must Pass)
+
+## State Update
+
+- Update `agent/09_state/PROJECT_STATE.md`:
+  - Set `current_stage` to "INTAKE_COMPLETE".
+  - Update `stack_context` with detected stack.
 
 ## Related Files
 

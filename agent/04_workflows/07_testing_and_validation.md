@@ -36,6 +36,13 @@ Exhaustive verification of the system's correctness using automated and manual v
 - `agent/12_checks/rubrics/testing_rubric.md` (Must achieve "High Quality" score).
 - Stack-specific Testing Gate (Must Pass).
 
+## State Update
+
+- Update `agent/09_state/TEST_STATE.md`:
+  - Update `last_run_date`.
+  - Update `coverage_percent`.
+  - Update `pass_rate`.
+
 ## Related Files
 
 - `agent/11_rules/testing_rules.md`

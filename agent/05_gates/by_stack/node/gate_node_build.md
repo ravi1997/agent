@@ -1,10 +1,23 @@
 # Node Gate: Build
 
-> Auto-generated placeholder. Replace with your real content.
-
 ## Purpose
-- Describe what this file is for.
 
-## How to use
-- Add usage instructions / rules / examples.
+Ensure server-side JS/TS compiles.
 
+## Rules
+
+1. **Transpilation**: If TS, `tsc` must pass.
+2. **Dependencies**: `package-lock.json` must exist and match `package.json`.
+3. **Scripts**: `npm run build` must be defined if build step exists.
+
+## Check Command
+
+```bash
+npm install
+npm run build --if-present
+```
+
+## Failure criteria
+
+- Build script failure.
+- TypeScript compiler errors.

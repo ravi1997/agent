@@ -1,10 +1,23 @@
 # React Gate: Build
 
-> Auto-generated placeholder. Replace with your real content.
-
 ## Purpose
-- Describe what this file is for.
 
-## How to use
-- Add usage instructions / rules / examples.
+Verify frontend bundle generation.
 
+## Rules
+
+1. **Tool**: Vite or CRA (Webpack).
+2. **Environment**: `NODE_ENV=production` for build check.
+3. **Assets**: Ensure images/fonts are linking correctly.
+
+## Check Command
+
+```bash
+npm install
+npm run build
+```
+
+## Failure criteria
+
+- Build command failure.
+- Bundle size limit exceeded (if configured).

@@ -24,6 +24,17 @@ Verify the health of an existing project before making changes.
 
 - Baseline report is saved.
 
+## Required Gates
+
+- **Build Pass**: Build must succeed (or documented as broken).
+- **Audit Complete**: `BASELINE_REPORT.md` exists.
+
+## State Update
+
+- Update `agent/09_state/PROJECT_STATE.md`:
+  - Set `last_audit_date` to current date.
+  - Set `known_issues_count` based on findings.
+
 ## Related Files
 
 - `agent/02_detection/detect_repo_health.md`

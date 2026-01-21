@@ -1,10 +1,23 @@
 # React Gate: Security
 
-> Auto-generated placeholder. Replace with your real content.
-
 ## Purpose
-- Describe what this file is for.
 
-## How to use
-- Add usage instructions / rules / examples.
+Frontend security best practices.
 
+## Rules
+
+1. **Dependencies**: `npm audit`.
+2. **XSS**: No `dangerouslySetInnerHTML` without explicit justification.
+3. **Deps**: Avoid abandonware packages.
+
+## Check Command
+
+```bash
+npm audit
+grep -r "dangerouslySetInnerHTML" src/ || true
+```
+
+## Failure criteria
+
+- Critical vulnerabilities.
+- Unjustified XSS risks.

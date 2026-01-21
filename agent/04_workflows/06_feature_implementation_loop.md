@@ -67,6 +67,13 @@ The primary execution engine for building validated, high-quality features.
 - `agent/05_gates/global/gate_global_quality.md` (Must Pass)
 - Stack-specific Build Gate (Must Pass)
 
+## State Update
+
+- Update `agent/09_state/BACKLOG_STATE.md`:
+  - Mark task as "Completed".
+- Update `agent/09_state/PROJECT_STATE.md`:
+  - Increment "features_completed".
+
 ## Related Files
 
 - `agent/11_rules/code_style_rules.md`

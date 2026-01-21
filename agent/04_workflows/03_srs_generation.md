@@ -21,6 +21,11 @@ Convert vague ideas into rigid, testable requirements.
 
 - User says "SRS Approved".
 
+## State Update
+
+- Update `agent/09_state/PROJECT_STATE.md`:
+  - Set `current_stage` to "REQUIREMENTS_APPROVED".
+
 ## Related Files
 
 - `agent/03_profiles/profile_analyst_srs.md`

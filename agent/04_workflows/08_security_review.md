@@ -35,6 +35,12 @@ Systematic identification and mitigation of vulnerabilities, secrets leakage, an
 - `agent/05_gates/global/gate_global_security.md` (Must Pass).
 - `agent/12_checks/rubrics/security_rubric.md` (Level 4+ Required).
 
+## State Update
+
+- Update `agent/09_state/SECURITY_STATE.md`:
+  - Update `last_audit_date`.
+  - Update `open_vulnerabilities`.
+
 ## Related Files
 
 - `agent/10_security/security_baseline.md`

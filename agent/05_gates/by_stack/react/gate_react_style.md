@@ -1,10 +1,22 @@
 # React Gate: Style
 
-> Auto-generated placeholder. Replace with your real content.
-
 ## Purpose
-- Describe what this file is for.
 
-## How to use
-- Add usage instructions / rules / examples.
+Component and code styling.
 
+## Rules
+
+1. **Linter**: `eslint-plugin-react`.
+2. **Hooks**: `eslint-plugin-react-hooks` (rules of hooks) MUST pass.
+3. **JSX**: PascalCase for components.
+
+## Check Command
+
+```bash
+npm run lint
+```
+
+## Failure criteria
+
+- Lint errors.
+- React Hooks rule violations.

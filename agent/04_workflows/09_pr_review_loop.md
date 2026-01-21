@@ -20,6 +20,18 @@ Peer-review of changes to ensure long-term maintainability.
 
 - Review is Approved.
 
+## Required Gates
+
+- `agent/05_gates/global/gate_global_quality.md` (Must Pass)
+- `agent/12_checks/rubrics/code_quality_rubric.md` (Must Pass)
+
+## State Update
+
+- Update `agent/09_state/PROJECT_STATE.md`:
+  - Mark feature as merged (if applicable).
+- Update `agent/09_state/BACKLOG_STATE.md`:
+  - Close task ID.
+
 ## Related Files
 
 - `agent/07_templates/pr/pull_request_template.md`

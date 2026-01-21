@@ -1,10 +1,22 @@
 # Python Gate: Tests
 
-> Auto-generated placeholder. Replace with your real content.
-
 ## Purpose
-- Describe what this file is for.
 
-## How to use
-- Add usage instructions / rules / examples.
+Verify behavior with Pytest.
 
+## Rules
+
+1. **Runner**: `pytest` is the standard runner.
+2. **Structure**: Tests in `tests/` directory or `test_*.py` files.
+3. **Fixtures**: Use `pftest` fixtures instead of `unittest.TestCase` where possible.
+
+## Check Command
+
+```bash
+pytest
+```
+
+## Failure criteria
+
+- Failed tests.
+- Test collection failure.

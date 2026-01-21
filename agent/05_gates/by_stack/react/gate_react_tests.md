@@ -1,10 +1,21 @@
 # React Gate: Tests
 
-> Auto-generated placeholder. Replace with your real content.
-
 ## Purpose
-- Describe what this file is for.
 
-## How to use
-- Add usage instructions / rules / examples.
+Component interactions and logic.
 
+## Rules
+
+1. **Library**: React Testing Library (RTL).
+2. **Snapshot**: Snapshot testing for UI stability (optional but recommended).
+3. **Interaction**: Test user clicks/inputs, not implementation details.
+
+## Check Command
+
+```bash
+npm test -- --watchAll=false
+```
+
+## Failure criteria
+
+- Test failures.

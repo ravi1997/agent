@@ -37,6 +37,13 @@ Transform high-level requirements (SRS) and architecture into a granular, priori
 - `agent/12_checks/checklists/intake_checklist.md` (Self-Audit).
 - `agent/08_plan_output_contract/naming_conventions.md` (Path Validation).
 
+## State Update
+
+- Update `agent/09_state/PROJECT_STATE.md`:
+  - Set `current_milestone` to "M1".
+- Update `agent/09_state/BACKLOG_STATE.md`:
+  - Ensure all tasks are indexed.
+
 ## Related Files
 
 - `agent/09_state/BACKLOG_STATE.md`

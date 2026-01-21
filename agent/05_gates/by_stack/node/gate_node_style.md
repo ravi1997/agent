@@ -1,10 +1,21 @@
 # Node Gate: Style
 
-> Auto-generated placeholder. Replace with your real content.
-
 ## Purpose
-- Describe what this file is for.
 
-## How to use
-- Add usage instructions / rules / examples.
+Code consistency.
 
+## Rules
+
+1. **Linter**: `eslint` required.
+2. **Format**: `prettier` recommended.
+3. **Config**: `.eslintrc` must exist.
+
+## Check Command
+
+```bash
+npm run lint --if-present
+```
+
+## Failure criteria
+
+- Linting errors.

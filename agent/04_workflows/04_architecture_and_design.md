@@ -21,6 +21,16 @@ Define the technical structure of the solution.
 
 - All core modules have a defined interface or diagram.
 
+## Required Gates
+
+- **Completeness**: Diagrams cover all SRS modules.
+- **Feasibility**: Design uses supported stacks/technologies.
+
+## State Update
+
+- Update `agent/09_state/PROJECT_STATE.md`:
+  - Set `current_stage` to "ARCHITECTURE_DEFINED".
+
 ## Related Files
 
 - `agent/07_templates/diagrams/`
