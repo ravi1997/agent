@@ -29,3 +29,8 @@ STOP CONDITIONS:
 - No open issues.
 - Critical Gate Failure (cannot fix build).
 - 3 consecutive failures to fix an issue (skip and mark 'blocked').
+
+OUTPUT:
+- Resolved GitHub Issues (PRs merged).
+- Updated `plans/IssueFixLoop/` logs.
+

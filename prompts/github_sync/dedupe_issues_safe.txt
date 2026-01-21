@@ -20,6 +20,7 @@ STEPS:
 5. **Close**: `gh issue close {DUPLICATE_ID} --reason "not planned"`.
 6. **Report**: Append to `plans/IssueTracker/DEDUPE_REPORT.md`.
 
-SAFETY:
-- NEVER Delete.
-- If unsure, do nothing.
+OUTPUT:
+- Deduplication report in `plans/IssueTracker/DEDUPE_REPORT.md`
+- Closed duplicate issues on GitHub.
+
