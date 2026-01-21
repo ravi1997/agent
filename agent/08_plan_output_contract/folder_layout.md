@@ -4,6 +4,7 @@
 
 All output files MUST be saved to these exact relative paths in the project root:
 
+- `plans/Detection/`: Stack maps, repo analysis, and build orders.
 - `plans/SRS/`: Requirements documents.
 - `plans/Architecture/`: Diagrams, models, and system design docs.
 - `plans/Milestones/`: Roadmap and high-level phase definitions.
@@ -13,9 +14,10 @@ All output files MUST be saved to these exact relative paths in the project root
 - `plans/DevOps/`: Docker configurations, CI/CD plans, and deployment strategies.
 - `plans/Release/`: Release notes and review summaries.
 - `plans/Questions/`: Questionnaires for the User.
+- `plans/Orchestration/`: Task decomposition and orchestrator state.
 
 ## Forbidden Locations
 
-- Do NOT save plans inside `agent/` (unless it is a lifecycle state).
+- Do NOT save plans inside `agent/` (unless it is a lifecycle state or self-evolution proposal).
 - Do NOT save plans inside `src/`.
 - Do NOT save plans in `/tmp/`.

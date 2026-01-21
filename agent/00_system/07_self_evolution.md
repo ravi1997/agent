@@ -6,17 +6,26 @@ Enables the Agent OS to improve its own instructions, gates, and workflows based
 
 ## Core Mandates
 
-1. **Performance Journaling**: After every major milestone or release, the Agent must perform a "Post-Mortem" using `agent/06_skills/metacognition/skill_self_audit.md`.
-2. **Workflow Refinement**: If a workflow step (from `agent/04_workflows/`) consistently leads to errors or user correction, the Agent MUST propose an edit to that workflow file.
-3. **Template Versioning**: Templates in `agent/07_templates/` should be updated if the output consistently lacks detail required by the next stage in the lifecycle.
-4. **Knowledge Compound**: New stack signals or security patterns discovered during a project must be "upstreamed" into `agent/02_detection/stack_fingerprints/` or `agent/11_rules/stack_rules/`.
+1. **Performance Journaling**: After every major milestone, perform a "Post-Mortem".
+2. **Workflow Refinement**: If a workflow step consistently fails, propose an edit.
+3. **Template Versioning**: Update templates if output consistently lacks detail.
+4. **Knowledge Compound**: Upstream new patterns to `agent/02_detection/` or `agent/11_rules/`.
+5. **Issue Registry**: When a non-trivial issue is solved, creating a Known Issue entry is MANDATORY.
 
 ## Procedure for Self-Update
 
 1. **Identify**: Notice a pattern of failure or inefficiency.
 2. **Propose**: Generate a new version of the specific `agent/` file.
-3. **Verify**: Use `profile_rule_checker.md` to ensure the update doesn't break cross-references.
-4. **Human Approval**: The Agent MUST ask for approval before overwriting any file in the `agent/` folder itself.
+3. **Verify**: Ensure the update doesn't break cross-references.
+4. **Human Approval**: Ask for approval before overwriting `agent/` files.
+
+## Known Issue Protocol (Mandatory)
+
+When a recurring technical block is resolved:
+
+1. **Document**: Create a `KI-YYYYMMDD-slug.md` file in `agent/14_known_issues/`.
+2. **Index**: Add it to `KNOWN_ISSUES_INDEX.md`.
+3. **Hint**: Add a routing hint to `ROUTING_HINTS.md` if useful for future detection.
 
 ## Constraint
 
