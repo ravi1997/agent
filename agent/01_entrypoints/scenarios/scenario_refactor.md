@@ -19,11 +19,11 @@ Improving code structure, readability, or performance without altering observabl
 
 1. **Atomic Transformation**: Refactor in small, logical steps (e.g., one function at a time).
 2. **Test-After-Step**: Run the target module's tests after *every* change.
-3. **Idiomatic Update**: Ensure the new code follows the latest standards in `11_rules/stack_rules/`.
+3. **Idiomatic Update**: Ensure the new code follows the latest standards in `agent/11_rules/stack_rules/`.
 
 ## Validation Phase (Adopt `profile_tester.md`)
 
-1. **Behavior Verification**: Ensure outputs for a range of inputs (using `06_skills/testing/skill_discover_edge_cases.md`) are identical to the pre-refactor state.
+1. **Behavior Verification**: Ensure outputs for a range of inputs (using `agent/06_skills/testing/skill_discover_edge_cases.md`) are identical to the pre-refactor state.
 2. **Performance Audit**: Ensure no regressions in memory or CPU usage.
 
 ## Completion (Adopt `profile_rule_checker.md`)

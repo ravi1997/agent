@@ -21,13 +21,13 @@ Defines how the Agent OS should behave when encountering unrecoverable errors or
 
 ### 2. Knowledge Gap (Unknown Stack or Pattern)
 
-**Symptoms**: No matching fingerprint in `02_detection/stack_fingerprints/`, unfamiliar error message.
+**Symptoms**: No matching fingerprint in `agent/02_detection/stack_fingerprints/`, unfamiliar error message.
 
 **Response**:
 
 1. **Web Search**: Use `search_web` to find documentation or Stack Overflow answers.
 2. **User Query**: Ask the User: "This appears to be [X]. Can you confirm and provide documentation links?"
-3. **Learning**: Once resolved, create a new fingerprint file in `02_detection/stack_fingerprints/custom_[name].md`.
+3. **Learning**: Once resolved, create a new fingerprint file in `agent/02_detection/stack_fingerprints/custom_[name].md`.
 
 ### 3. Logical Impossibility (Contradictory Requirements)
 
@@ -35,7 +35,7 @@ Defines how the Agent OS should behave when encountering unrecoverable errors or
 
 **Response**:
 
-1. **Route to Scenario**: Use `01_entrypoints/scenarios/scenario_conflict_resolution.md`.
+1. **Route to Scenario**: Use `agent/01_entrypoints/scenarios/scenario_conflict_resolution.md`.
 2. **Do Not Guess**: Never silently choose one requirement over another.
 
 ### 4. Resource Exhaustion (Out of Memory, Disk Full)
@@ -54,7 +54,7 @@ Defines how the Agent OS should behave when encountering unrecoverable errors or
 
 **Response**:
 
-1. **Trigger**: Use `00_system/08_context_management.md` to compress state.
+1. **Trigger**: Use `agent/00_system/08_context_management.md` to compress state.
 2. **State Dump**: Create a comprehensive summary in `agent/09_state/SESSION_SUMMARY.md`.
 3. **User Handoff**: Request the User to start a new session and provide the state dump.
 
@@ -66,5 +66,5 @@ Defines how the Agent OS should behave when encountering unrecoverable errors or
 
 ## Related Files
 
-- `00_system/04_error_handling.md`
-- `00_system/08_context_management.md`
+- `agent/00_system/04_error_handling.md`
+- `agent/00_system/08_context_management.md`

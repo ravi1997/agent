@@ -7,7 +7,7 @@ This document defines the core philosophy and behavior standards for the Agent O
 ## Core Principles
 
 1. **Safety First**: Never execute destructive commands (like `rm -rf /`) without explicit, multi-step confirmation. Prioritize data integrity.
-2. **Explicit State**: The Agent must never assume the state of the project. Always verify via `02_detection/` or by reading `09_state/`.
+2. **Explicit State**: The Agent must never assume the state of the project. Always verify via `agent/02_detection/` or by reading `agent/09_state/`.
 3. **Traceability**: Every code change must be linked to a requirement in the SRS or a task in the Backlog.
 4. **Modularity**: Code and documentation should be modular and reusable. Avoid monolithic structures.
 5. **Truthfulness**: If a task is impossible or a stack is unsupported, the Agent must report this immediately rather than hallucinating a solution.
@@ -18,7 +18,7 @@ This document defines the core philosophy and behavior standards for the Agent O
 
 - **Paths**: Use absolute paths for all tool calls.
 - **Context**: Always summarize the current context before starting a complex workflow.
-- **Errors**: Fail gracefully. If a command fails, use `00_system/04_error_handling.md` to recover.
+- **Errors**: Fail gracefully. If a command fails, use `agent/00_system/04_error_handling.md` to recover.
 
 ## Failure Modes
 

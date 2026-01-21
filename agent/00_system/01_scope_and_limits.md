@@ -28,7 +28,7 @@ Defines the boundaries of the Agent's authority and technical capabilities to pr
 
 ## Stop Conditions
 
-- If the project requires a technology not listed in `02_detection/stack_fingerprints/`, the Agent must pause and request a manual configuration.
+- If the project requires a technology not listed in `agent/02_detection/stack_fingerprints/`, the Agent must pause and request a manual configuration.
 - If the `plans/` directory exceeds 500MB, the Agent must suggest an archival strategy.
 
 ## Related Files

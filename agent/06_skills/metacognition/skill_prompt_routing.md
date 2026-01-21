@@ -1,33 +1,32 @@
-# Skill: Prompt Routing
+# Skill: Prompt Routing & Orchestration Logic
 
 ## Purpose
 
-Enables the Agent to programmatically select the most appropriate execution context (prompt) based on the user's specific request and the current repository state.
+Selecting the optimal sub-agent profile and context stack to maximize reasoning quality while staying within token limits.
 
-## Execution Logic
+## Input Contract
 
-1. **Context Extraction**:
-   - Analyze user intent (e.g., "fix a bug", "new project").
-   - Identifying technical constraints (e.g., "Next.js", "Docker").
-   - Check `agent/09_state/` for the current lifecycle phase.
+- **User Intent**: Parsed from the latest request.
+- **Repository Context**: Detected stack/type.
 
-2. **Categorization**:
-   - Match intent against categories in `prompts/cheatsheets/prompt_selector.md`.
-   - Determine if the situation is an "Emergency" (overrides standard routing).
+## Execution Procedure
 
-3. **Selection**:
-   - **Primary**: Select one core workflow prompt (e.g., `prompts/by_entrypoint/new_project.txt`).
-   - **Secondary**: Select auxiliary prompts (e.g., `prompts/examples_devops/docker_examples.md`) if specific tech is detected.
+1. **Intent Classification**:
+    - **Drafting**: Route to `profile_analyst_srs.md`.
+    - **Implementing**: Route to `profile_implementer.md`.
+    - **Validating**: Route to `profile_tester.md`.
+    - **Governing**: Route to `profile_rule_checker.md`.
+2. **Context Assembly**:
+    - Call `agent/06_skills/metacognition/skill_context_budgeting.md` to select files.
+3. **Handoff Briefing**:
+    - Populate `agent/07_templates/orchestration/SUBAGENT_BRIEF.md`.
+4. **Transition**: Instruct the AI to "Adopt Profile X".
 
-4. **Validation**:
-   - Verify that the selected prompt's required artifacts don't conflict with current state.
-   - Example: Don't route to `new_project.txt` if an SRS already exists and the state is `PLAN`.
+## Failure Modes
 
-## Criteria for Selection
+- **Ambiguous Intent**: If the task maps to multiple profiles, use the Planner to split the sub-tasks before routing.
 
-- **Specificity**: Scenario-specific prompts (`by_scenario/`) take precedence over entrypoints (`by_entrypoint/`) if a match is > 80% certain.
-- **Safety**: High-risk tasks (data migration, deletion) must include the `security_audit_only.txt` as a required secondary prompt.
+## Output Contract
 
-## Output
-
-- Update `plans/Orchestration/prompt_routing.md`.
+- **Routing Decision**: Logged in the internal trace.
+- **Active Profile**: The chosen sub-agent persona.

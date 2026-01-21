@@ -27,7 +27,7 @@ During the "Release" phase of a milestone:
 ### 3. Updating the Agent Folder
 
 1. **Propose**: Generate the new file content.
-2. **Cross-Ref**: Check `00_system/06_templates_index.md` or `04_workflows/` to ensure no breakages.
+2. **Cross-Ref**: Check `agent/00_system/06_templates_index.md` or `agent/04_workflows/` to ensure no breakages.
 3. **Execute**: Overwrite the file after getting `[USER_APPROVAL]`.
 
 ## STOP Condition

@@ -12,5 +12,5 @@ Instructions for final packaging and deployment readiness.
 
 ## Workflow Integration
 
-- Active during `04_workflows/10_release_process.md`.
+- Active during `agent/04_workflows/10_release_process.md`.
 - Responsible for `plans/Release/`.

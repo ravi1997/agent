@@ -1,10 +1,16 @@
-# Skill: Secrets Handling
-
-> Auto-generated placeholder. Replace with your real content.
+# Skill: Secrets Handling & Environment Safety
 
 ## Purpose
-- Describe what this file is for.
 
-## How to use
-- Add usage instructions / rules / examples.
+Ensuring that sensitive credentials never enter the version control system.
 
+## Execution Procedure
+
+1. **Grep**: Search for `API_KEY`, `PASSWORD`, `SECRET`, `TOKEN`.
+2. **Pattern Match**: Identify SSH keys (`.pem`, `.key`) and `.env` files.
+3. **Gitignore Validation**: Ensure these patterns are blocked.
+4. **Remediation**: Use `git rm --cached` if a secret was accidentally tracked.
+
+## Output Contract
+
+- **Safety Report**: Signal "GREEN" if no secrets are tracked.

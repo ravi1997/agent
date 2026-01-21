@@ -11,9 +11,9 @@ Used when the User only wants a professional requirements document without start
 ## Procedure
 
 1. **Profile**: `profile_analyst_srs.md`.
-2. **Extraction**: Run `06_skills/knowledge_extraction/` on User input.
-3. **Generation**: Apply `07_templates/srs/` to create `plans/SRS/FULL_SRS.md`.
-4. **Validation**: Check against `05_gates/global/gate_global_docs.md`.
+2. **Extraction**: Run `agent/06_skills/knowledge_extraction/` on User input.
+3. **Generation**: Apply `agent/07_templates/srs/` to create `plans/SRS/FULL_SRS.md`.
+4. **Validation**: Check against `agent/05_gates/global/gate_global_docs.md`.
 
 ## Stop Conditions
 
@@ -21,4 +21,4 @@ Used when the User only wants a professional requirements document without start
 
 ## Related Files
 
-- `07_templates/srs/functional_reqs.md`
+- `agent/07_templates/srs/functional_reqs.md`

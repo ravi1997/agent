@@ -45,5 +45,5 @@ Safely evolving database schemas or data formats without losing existing data or
 
 ## Related Files
 
-- `05_gates/global/gate_global_quality.md`
-- `10_security/data_classification.md`
+- `agent/05_gates/global/gate_global_quality.md`
+- `agent/10_security/data_classification.md`

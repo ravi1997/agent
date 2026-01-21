@@ -12,7 +12,7 @@ Instructions for quality assurance and bug hunting.
 
 ## Workflow Integration
 
-- Active during `04_workflows/07_testing_and_validation.md`.
+- Active during `agent/04_workflows/07_testing_and_validation.md`.
 - Responsible for `plans/Tests/`.
 
 ## Response Style

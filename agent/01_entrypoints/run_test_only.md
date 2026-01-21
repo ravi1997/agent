@@ -14,8 +14,8 @@ Used to execute the test suite and report on quality metrics.
 2. **Discovery**: Identify all test files and runners.
 3. **Execution**: Run unit, integration, and E2E tests.
 4. **Report**: Write results to `plans/Tests/LATEST_RESULTS.md`.
-5. **Gate**: Verify `05_gates/global/gate_global_quality.md`.
+5. **Gate**: Verify `agent/05_gates/global/gate_global_quality.md`.
 
 ## Related Files
 
-- `04_workflows/07_testing_and_validation.md`
+- `agent/04_workflows/07_testing_and_validation.md`

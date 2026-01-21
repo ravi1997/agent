@@ -1,10 +1,8 @@
-# Stack Rules: Python
+# Stack Rule: Python
 
-> Auto-generated placeholder. Replace with your real content.
+## Rules
 
-## Purpose
-- Describe what this file is for.
-
-## How to use
-- Add usage instructions / rules / examples.
-
+- **PEP 8**: Follow the official style guide.
+- **Dependencies**: Always update `requirements.txt` or `pyproject.toml`.
+- **Virtual Environments**: Always check for or create a `.venv`.
+- **Type Hints**: Use `typing` module for all function arguments and return types.

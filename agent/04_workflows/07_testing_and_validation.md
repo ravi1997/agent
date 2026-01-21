@@ -2,28 +2,41 @@
 
 ## Purpose
 
-Exhaustive verification of the system's correctness.
+Exhaustive verification of the system's correctness using automated and manual validation loops.
 
-## Inputs
+## Required Inputs
 
-- Implemented features.
+- **Implementation Summary**: From `agent/07_templates/feature/implementation_summary.md`.
+- **Test Specs**: From `agent/07_templates/feature/TEST_SPEC.md`.
 
-## Procedure
+## Expected Outputs
 
-1. **Adopt Profile**: `profile_tester.md`.
-2. **Suite Execution**: Run all unit, integration, and E2E tests.
-3. **Docker Test**: If Dockerfile exists, build image and run tests inside container to ensure environment parity.
-4. **Compose Integration Test**: If docker-compose.yml exists, run `docker compose up` and execute integration tests against running services.
-5. **CI Pipeline Validation**: If GitHub Actions exist, ensure all CI jobs pass locally before pushing.
-6. **Manual Check**: Perform the steps in `04_workflows/03_srs_generation.md` Acceptance Criteria.
-7. **Regression**: Ensure old features still work.
-8. **Perf Check**: (Optional) Run basic load tests.
-9. **Report**: Update `agent/09_state/TEST_STATE.md` and save `plans/Tests/REPORT.md`.
+- **Validated Results**: Updated `agent/09_state/TEST_STATE.md`.
+- **Final Test Report**: Saved to `plans/Tests/FINAL_REPORT.md`.
 
-## STOP Condition
+## Procedure (Adopt `agent/03_profiles/profile_tester.md`)
 
-- Test suite has 100% pass rate.
+1. **Isolation**: Run `agent/06_skills/testing/skill_unit_tests.md` on modified files.
+2. **Integration**: Execute `agent/06_skills/testing/skill_integration_tests.md` to verify component boundaries.
+3. **Environmental Validation**:
+    - If Docker: Run `agent/06_skills/devops/skill_compose_local_dev.md` and run tests within the isolated stack.
+4. **Regression Suite**: Run the full project test suite. Log any regressions in `agent/14_known_issues/`.
+5. **CI Validation**: Run `agent/06_skills/devops/skill_github_actions_ci.md` steps locally to anticipate pipeline failures.
+6. **Edge Case Hunt**: Run `agent/06_skills/testing/skill_discover_edge_cases.md` and implement tests for detected gaps.
+7. **Performance Check**: Verify NON-FUNCTIONAL requirements from SRS.
+8. **Gate Sign-off**: Verify `agent/05_gates/global/gate_global_quality.md`.
+
+## Failure Modes & Recovery
+
+- **Flaky Tests**: If a test fails inconsistently, route to `agent/01_entrypoints/scenarios/scenario_flaky_test.md`.
+- **Infrastructure Failure**: If Docker/CI fails to initialize, request `agent/03_profiles/profile_devops_engineer.md` assistance.
+
+## Required Gates
+
+- `agent/12_checks/rubrics/testing_rubric.md` (Must achieve "High Quality" score).
+- Stack-specific Testing Gate (Must Pass).
 
 ## Related Files
 
-- `11_rules/testing_rules.md`
+- `agent/11_rules/testing_rules.md`
+- `agent/09_state/TEST_STATE.md`

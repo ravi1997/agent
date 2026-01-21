@@ -12,7 +12,7 @@ Instructions for the Agent when operating in a strategic planning mode.
 
 ## Workflow Integration
 
-- Active during `04_workflows/05_milestones_and_backlog.md`.
+- Active during `agent/04_workflows/05_milestones_and_backlog.md`.
 - Responsible for `plans/Milestones/` and `agent/09_state/BACKLOG_STATE.md`.
 
 ## Response Style

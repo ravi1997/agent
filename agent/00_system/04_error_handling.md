@@ -20,7 +20,7 @@ Defines how the Agent reacts to tool failures, environment issues, and logic err
 - **Symptoms**: AI starts losing track of earlier instructions or state.
 - **Procedure**:
   1. Trigger a "State Refresh".
-  2. Summarize `09_state/` into a single "Context Shot".
+  2. Summarize `agent/09_state/` into a single "Context Shot".
   3. Close unnecessary files/terminals.
 
 ### 3. Infinite Loops

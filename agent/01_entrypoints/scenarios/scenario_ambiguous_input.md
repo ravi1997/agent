@@ -10,7 +10,7 @@ Handling situations where the user provides vague, incomplete, or contradictory 
 
 ## Clarification Phase (Adopt `profile_analyst_srs.md`)
 
-1. **Question Generation**: Use `06_skills/analysis/skill_verify_reqs.md` to identify missing information:
+1. **Question Generation**: Use `agent/06_skills/analysis/skill_verify_reqs.md` to identify missing information:
    - **Who**: Which user role is affected?
    - **What**: What specific behavior needs to change?
    - **Why**: What problem does this solve?
@@ -37,5 +37,5 @@ Handling situations where the user provides vague, incomplete, or contradictory 
 
 ## Related Files
 
-- `04_workflows/03_srs_generation.md`
-- `00_system/03_decision_policy.md`
+- `agent/04_workflows/03_srs_generation.md`
+- `agent/00_system/03_decision_policy.md`

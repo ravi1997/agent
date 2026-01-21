@@ -21,4 +21,4 @@ Used to generate the technical roadmap (backlog, milestones, architecture) for a
 
 ## Related Files
 
-- `04_workflows/05_milestones_and_backlog.md`
+- `agent/04_workflows/05_milestones_and_backlog.md`

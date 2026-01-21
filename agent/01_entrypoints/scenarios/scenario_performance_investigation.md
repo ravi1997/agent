@@ -52,4 +52,4 @@ Diagnosing and resolving performance issues (slow response times, high memory us
 ## Related Files
 
 - `plans/SRS/non_functional_reqs.md`
-- `06_skills/testing/skill_discover_edge_cases.md`
+- `agent/06_skills/testing/skill_discover_edge_cases.md`

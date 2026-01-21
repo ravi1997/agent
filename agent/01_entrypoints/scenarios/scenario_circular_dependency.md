@@ -39,7 +39,7 @@ Identifying and breaking circular dependencies in code modules or services.
 
 ## Prevention Phase (Adopt `profile_rule_checker.md`)
 
-1. **Architecture Rules**: Add a rule to `11_rules/code_style_rules.md` prohibiting circular dependencies.
+1. **Architecture Rules**: Add a rule to `agent/11_rules/code_style_rules.md` prohibiting circular dependencies.
 2. **CI Check**: Add a linting step to detect new cycles in CI/CD.
 
 ## STOP Condition
@@ -49,5 +49,5 @@ Identifying and breaking circular dependencies in code modules or services.
 
 ## Related Files
 
-- `06_skills/implementation/skill_surgical_refactor.md`
-- `11_rules/code_style_rules.md`
+- `agent/06_skills/implementation/skill_surgical_refactor.md`
+- `agent/11_rules/code_style_rules.md`

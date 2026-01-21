@@ -26,4 +26,4 @@ Verify the health of an existing project before making changes.
 
 ## Related Files
 
-- `02_detection/detect_repo_health.md`
+- `agent/02_detection/detect_repo_health.md`

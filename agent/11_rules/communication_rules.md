@@ -15,4 +15,4 @@
 
 ## 4. Format
 
-- Adhere to the `00_system/02_response_format.md`.
+- Adhere to the `agent/00_system/02_response_format.md`.

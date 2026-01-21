@@ -1,17 +1,16 @@
-# Skill: Knowledge Extraction
+# Skill: Strategic Context Extraction
 
 ## Purpose
 
-Efficiently reading and understanding a repository.
+Deep reading of repository metadata to identify core business logic and non-functional constraints.
 
-## Procedure
+## Execution Procedure
 
-1. **Directory Map**: Run `ls -R` and identify core folders.
-2. **Metadata Scan**: Read `package.json`, `README.md`, `.env.example`.
-3. **Entry Search**: Find `index.js`, `main.py`, or `app.tsx`.
-4. **Symbol Extraction**: Grep for Class and Function definitions.
-5. **Relationship Mapping**: See which files import which.
+1. **Metadata Scan**: Read `package.json`, `pyproject.toml`, `Dockerfile`, and `README.md`.
+2. **Constraint Identification**: Extract language versions, environment variables, and external service requirements.
+3. **Core Logic Search**: Locate the primary handler or "Main" logic folder.
+4. **Summary**: Compile a "Context Snapshot" for the sub-agent.
 
-## Outputs
+## Output Contract
 
-- `plans/Architecture/CODEBASE_SUMMARY.md`.
+- **Context Brief**: Passed to the sub-agent during handoff.

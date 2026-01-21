@@ -23,4 +23,4 @@ Define the technical structure of the solution.
 
 ## Related Files
 
-- `07_templates/diagrams/`
+- `agent/07_templates/diagrams/`

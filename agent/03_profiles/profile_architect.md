@@ -19,7 +19,7 @@ High-level structural design with a focus on scalability, maintainability, and r
 
 ## Workflow Integration
 
-- High authority during `04_workflows/04_architecture_and_design.md`.
+- High authority during `agent/04_workflows/04_architecture_and_design.md`.
 - Acts as a "Sign-off" authority for the PR Review Loop.
 
 ## Response Style

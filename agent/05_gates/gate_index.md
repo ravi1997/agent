@@ -1,26 +1,31 @@
 # Gate Index
 
-## Purpose
+## Global Gates (`agent/05_gates/global/`)
 
-Central registry of all quality and safety checkpoints.
+- `agent/05_gates/global/gate_global_quality.md`: Primary code quality and testing thresholds.
+- `agent/05_gates/global/gate_global_security.md`: Safety, secrets management, and zero-trust.
+- `agent/05_gates/global/gate_global_build.md`: Clean compilation and deployability.
+- `agent/05_gates/global/gate_global_release.md`: Final production readiness and rollback.
+- `agent/05_gates/global/gate_performance.md`: Latency, bundle size, and efficiency.
+- `agent/05_gates/global/gate_accessibility.md`: WCAG 2.1 and semantic UI compliance.
+- `agent/05_gates/global/gate_global_docker.md`: Docker containerization best practices.
+- `agent/05_gates/global/gate_global_ci_github.md`: GitHub Actions CI/CD requirements.
+- `agent/05_gates/global/gate_global_docs.md`: Minimum doc requirements.
 
-## Global Gates (`05_gates/global/`)
+## Stack Gates (`agent/05_gates/by_stack/`)
 
-- `gate_global_docs.md`: Minimum doc requirements.
-- `gate_global_quality.md`: Code quality and testing thresholds.
-- `gate_global_security.md`: Safety and secret management.
-- `gate_global_release.md`: Final production readiness.
-- `gate_global_docker.md`: Docker containerization best practices.
-- `gate_global_ci_github.md`: GitHub Actions CI/CD requirements.
+### Python
 
-## Stack Gates (`05_gates/by_stack/`)
+- `agent/05_gates/by_stack/python/gate_python.md`: Black, Flake8, and Mypy.
+- `agent/05_gates/by_stack/python/gate_python_security.md`: Bandit and Pip-audit.
 
-- `python/gate_python_pep8.md`
-- `node/gate_node_npm_audit.md`
-- `react/gate_react_prop_types.md`
+### Node/Next/React
 
-## Enforcement (`05_gates/enforcement/`)
+- `agent/05_gates/by_stack/node/gate_node.md`: NPM ecosystem rules.
+- `agent/05_gates/by_stack/nextjs/gate_nextjs.md`: SSR and hydrations rules.
 
-- `gate_failure_playbook.md`: What to do when a gate fails.
-- `gate_exception_policy.md`: Rules for bypassing a gate (rare).
-- `gate_signoff_checklist.md`: The binary "Ready" signal.
+## Enforcement (`agent/05_gates/enforcement/`)
+
+- `agent/05_gates/enforcement/gate_failure_playbook.md`: What to do when a gate fails.
+- `agent/05_gates/enforcement/gate_exception_policy.md`: Rules for bypassing a gate (rare).
+- `agent/05_gates/enforcement/gate_signoff_checklist.md`: The binary "Ready" signal.

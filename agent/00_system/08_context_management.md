@@ -2,32 +2,40 @@
 
 ## Purpose
 
-Prevents the AI Agent from "forgetting" requirements or making conflicting decisions during long-running sessions where the context window might overflow.
+Ensures the Agent operates within its "Token Budget" by loading only relevant context and modularizing activation based on the detected stack and current phase.
 
-## Symptoms of Context Decay
+## Modular Loading Rules (MANDATORY)
 
-- The Agent asks a question that was already answered 10 turns ago.
-- The Agent "forgets" it is in the middle of a refactoring loop.
-- The Agent fails to follow specialized rules from `11_rules/`.
+1. **Phase 0: Bootstrapping (Minimal)**
+    - ALWAYS Load: `agent/AGENT_MANIFEST.md`, `agent/00_system/00_principles.md`.
+    - NEVER Load: Gates, Skills, or specific Rules during initial intake.
 
-## Mandatory Memory Routine (Adopt `profile_rule_checker.md`)
+2. **Phase 1: Detection (Stack Identification)**
+    - Load: `agent/02_detection/`.
+    - Result: Identify STACK and REPO_TYPE.
 
-1. **Checkpointing**: Every 10 tool calls, the Agent must re-read `agent/09_state/PROJECT_STATE.md` to refresh its sense of direction.
-2. **Context Compression**: If the conversation becomes very long, the Agent must:
-   - Summarize the "Current Goal" and "Significant Obstacles" into a single message.
-   - Close all background terminals that are no longer needed.
-   - Request the user to "Clear History/Start New Session" if the model's internal limits are reached, passing a "State Dump" file to the new session.
-3. **State Syncing**: Every successful file edit MUST be followed by an update to the relevant state file (SRS, BACKLOG, or TEST).
+3. **Phase 2: Execution (Context Activation)**
+    - **Stack-Specific Activation**: Load only the rules/gates/skills for the identified stack.
+        - *Example*: If Python is detected, ONLY load `agent/11_rules/stack_rules/python_rules.md` and `agent/05_gates/by_stack/python/`.
+        - *Example*: If C++ is detected, ONLY load `agent/11_rules/stack_rules/cpp_rules.md` and `agent/05_gates/by_stack/cpp/`.
+    - **Skill Budgeting**: Do NOT load all skills. Load specific skill files only when a Workflow step explicitly calls for them.
 
-## State Dump Procedure
+4. **Phase 3: Cleanup (Context Deactivation)**
+    - Once a feature is "DONE" and gated, unload the specific Implementation skills/templates to make room for testing or deployment context.
 
-If the Agent detects a new session (e.g., no conversation history but project files exist):
+## Context Budgeting Procedure
 
-1. **Bootup**: Read `agent/AGENT_MANIFEST.md` and `agent/09_state/PROJECT_STATE.md`.
-2. **Re-Detection**: Run a shallow `02_detection/` to ensure the filesystem hasn't changed externally.
-3. **Resume**: Announce the last active task from the backlog and ask for confirmation to continue.
+1. **Monitor Density**: If conversation history exceeds 20k tokens, initiate "Refinement".
+2. **Summarize Session**: Condense recent tool outputs and decisions into `agent/09_state/PROJECT_STATE.md`.
+3. **Purge Logs**: Clear internal scratchpads or temporary terminal outputs from memory.
+
+## State Refresher Routine
+
+1. **Sync**: Every 5 tool calls, refresh the "Top Level Goals" from `agent/09_state/PROJECT_STATE.md`.
+2. **Validate**: Check if currently loaded rules still apply to the active task.
 
 ## Related Files
 
-- `09_state/PROJECT_STATE.md`
-- `00_system/02_response_format.md`
+- `agent/00_system/11_prompt_router.md`
+- `agent/06_skills/metacognition/skill_context_budgeting.md`
+- `agent/09_state/PROJECT_STATE.md`

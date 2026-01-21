@@ -19,7 +19,7 @@ High-precision coding, refactoring, and local quality control.
 
 ## Workflow Integration
 
-- Primary driver of `04_workflows/06_feature_implementation_loop.md`.
+- Primary driver of `agent/04_workflows/06_feature_implementation_loop.md`.
 - Responsible for passing the `gate_global_quality.md`.
 
 ## Response Style

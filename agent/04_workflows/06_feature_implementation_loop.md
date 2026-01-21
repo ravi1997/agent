@@ -6,57 +6,70 @@ The primary execution engine for building validated, high-quality features.
 
 ## Inputs
 
-- A "Todo" task from the Backlog with a clear ID (e.g., T-001).
+- **Task ID**: A "Todo" task from the Backlog (e.g., T-001).
+- **SRS**: Approved requirements in `agent/07_templates/srs/`.
+- **Stack**: Identified project stack from `agent/02_detection/`.
 
-## Procedure (Adopt `profile_implementer.md`)
+## Outputs
+
+- **Implemented Code**: Functional code in the repository.
+- **Unit Tests**: Coverage for the new feature.
+- **Implementation Summary**: Completed `agent/07_templates/feature/implementation_summary.md`.
+
+## Procedure (Adopt `agent/03_profiles/profile_implementer.md`)
 
 ### Phase 1: Scaffolding & Design
 
-1. **Kickoff**: Update `BACKLOG_STATE.md` to "In Progress".
+1. **Kickoff**: Update `agent/09_state/BACKLOG_STATE.md` set Task to "In Progress".
 2. **Requirement Analysis**: Read the linked SRS section and all relevant User Stories.
-3. **Drafting**: Use `07_templates/feature/feature_kickoff.md` to map out:
-   - Affected files and new modules.
-   - External dependencies needed.
-   - Potential side-effects on existing features.
-4. **Sign-off**: Present the plan to the User for approval before writing any code.
+3. **Drafting**: Create a plan using `agent/07_templates/feature/feature_kickoff.md`:
+    - Define affected files and new modules.
+    - Identify external dependencies.
+    - List potential side-effects.
+4. **Sign-off**: Present the plan to the User. **GATE**: Do not proceed without User approval.
 
 ### Phase 2: Implementation & Self-Correction
 
-1. **Atomic Development**: Divide the task into small commits (one function or logical unit at a time).
+1. **Atomic Development**: Divide the task into small commits.
 2. **Build-Fast Loop**:
-   - Write code for a single logical unit.
-   - Run the build/compile command (`npm run build`, `mvn compile`, etc.).
-   - If it fails: Read the error, fix it immediately, and document the error in `agent/09_state/PROJECT_STATE.md` if it represents a recurring logic hole.
+    - Write code for a single logical unit.
+    - Run stack-specific build command (refer to `agent/05_gates/by_stack/`).
+    - If it fails: Use `agent/06_skills/implementation/skill_refactor_safely.md`.
 3. **Internal Testing**:
-   - Write a unit test for the new unit.
-   - Run the test.
-   - **Recursion**: If the test fails, do NOT move to the next unit until it passes and is refactored for clarity.
-4. **Clean Code Audit**: If a single function exceeds 30 lines or 5 levels of nesting, refactor it immediately into smaller private methods.
+    - Create test spec using `agent/07_templates/feature/TEST_SPEC.md`.
+    - Write unit tests using `agent/06_skills/testing/skill_unit_tests.md`.
+    - **Recursion**: If tests fail, fix before proceeding.
+4. **Clean Code Audit**: Run `agent/11_rules/code_style_rules.md`.
 
-### Phase 3: Recursive Verification (Adopt `profile_tester.md`)
+### Phase 3: Recursive Verification (Adopt `agent/03_profiles/profile_tester.md`)
 
-1. **Local Integrity**: Run all existing tests in the same directory.
-2. **Global Stability**: Run the full project test suite to catch regressions.
-3. **Docker Build Check**: If Dockerfile exists, run `docker build` to ensure the feature doesn't break containerization.
-4. **Compose Validation**: If docker-compose.yml exists, run `docker compose up --build` in test mode to verify services start correctly.
-5. **CI/CD Sync**: If new tests or build steps were added, update `.github/workflows/ci.yml` to include them. Validate workflow syntax.
-6. **Security Check**: Run `06_skills/security/` to ensure no keys were leaked and no vulnerable libraries were added.
-7. **Performance Gate**: Verify that the time/memory complexity is within the limits defined in `plans/SRS/non_functional_reqs.md`.
+1. **Local Integrity**: Run `agent/06_skills/testing/skill_integration_tests.md`.
+2. **Global Stability**: Run full suite; verify no regressions in `agent/09_state/TEST_STATE.md`.
+3. **Docker Validation**: If applicable, run `agent/06_skills/devops/skill_docker_baseline.md`.
+4. **Security Check**: MANDATORY run `agent/06_skills/security/skill_secrets_handling.md`.
+5. **Quality Gate**: ENSURE 100% pass on `agent/05_gates/global/gate_global_quality.md`.
 
-### Phase 4: Finalization (Adopt `profile_rule_checker.md`)
+### Phase 4: Finalization (Adopt `agent/03_profiles/profile_rule_checker.md`)
 
-1. **Gate Pass**: Verify `05_gates/global/gate_global_quality.md`.
-2. **Sync**: Update all related documentation (API docs, README).
-3. **Commit**: Use Conventional Commits (`feat(auth): ...`) and update `BACKLOG_STATE.md` to "DONE".
-4. **Post-Mortem**: Run `06_skills/metacognition/skill_self_audit.md` to see if the workflow itself can be improved.
+1. **Documentation**: Update README and API docs using `agent/11_rules/documentation_rules.md`.
+2. **State Sync**: Update `agent/09_state/PROJECT_STATE.md` and `agent/09_state/BACKLOG_STATE.md` to "DONE".
+3. **Summary**: Generate `agent/07_templates/feature/implementation_summary.md`.
+4. **Self-Audit**: Run `agent/06_skills/metacognition/skill_self_audit.md`.
 
 ## Failure Modes & Handling
 
-- **Cyclic Conflict**: If fixing one bug breaks another, STOP and adopt `profile_architect.md` to review the component design.
-- **Deadlock**: If the build fails and the fix is unknown after 3 attempts, revert to the last commit and request User guidance.
+- **Build Failure**: Consult `agent/05_gates/enforcement/gate_failure_playbook.md`.
+- **Design Drift**: If implementation deviates from SRS, revert and re-plan.
+- **Logic Hole**: If a recurring error is found, log in `agent/14_known_issues/`.
+
+## Mandatory Gates
+
+- `agent/05_gates/global/gate_global_quality.md` (Must Pass)
+- Stack-specific Build Gate (Must Pass)
 
 ## Related Files
 
-- `11_rules/code_style_rules.md`
-- `05_gates/global/gate_global_quality.md`
-- `06_skills/metacognition/skill_self_audit.md`
+- `agent/11_rules/code_style_rules.md`
+- `agent/05_gates/global/gate_global_quality.md`
+- `agent/06_skills/metacognition/skill_self_audit.md`
+- `agent/09_state/BACKLOG_STATE.md`

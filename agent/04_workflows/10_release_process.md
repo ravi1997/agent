@@ -2,29 +2,44 @@
 
 ## Purpose
 
-Package and finalize the project for end-user consumption.
+Finalize, package, and distribute the project while ensuring full traceability and rollback readiness.
 
-## Inputs
+## Required Inputs
 
-- Current stable branch passing all Gates.
+- **Stable Branch**: Passing 100% of `agent/05_gates/global/gate_global_quality.md`.
+- **Approved Backlog**: All release-bound tasks marked as "DONE".
 
-## Procedure
+## Expected Outputs
 
-1. **Adopt Profile**: `profile_release_manager.md`.
-2. **Documentation**: Update `CHANGELOG.md` and `README.md`.
-3. **Versioning**: Increment version number based on SemVer rules.
-4. **Tagging**: Create a Git tag (e.g., `v1.0.0`).
-5. **Docker Images**: If Docker is used, build and tag production images with version number. Push to container registry if configured.
-6. **GitHub Release**: Create a GitHub release from the tag, attaching release notes and any build artifacts.
-7. **Artifacts**: Generate build artifacts (e.g., `dist/`, `.zip`).
-8. **Release Notes**: Fill `07_templates/release/release_notes_template.md` and attach to GitHub release.
-9. **CI/CD Trigger**: If release workflow exists (`.github/workflows/release.yml`), ensure it triggers on tag push.
-10. **State update**: Set `PROJECT_STATE.md` to "State: RELEASED".
+- **Release Tag**: Git tag in repository (e.g., `v1.2.3`).
+- **Release Notes**: Finalized `agent/07_templates/release/RELEASE_NOTES.md`.
+- **Artifacts**: Build binaries or Docker images tagged with the version.
 
-## STOP Condition
+## Procedure (Adopt `agent/03_profiles/profile_release_manager.md`)
 
-- All release artifacts are generated and notes are saved.
+1. **Readiness Audit**: Complete the `agent/07_templates/release/GO_NO_GO_CHECKLIST.md`.
+2. **Versioning**: Apply `agent/07_templates/release/VERSIONING_POLICY.md` to determine the next Version ID.
+3. **Documentation Sync**:
+    - Update `CHANGELOG.md` using `agent/06_skills/knowledge_extraction/skill_change_log.md`.
+    - Finalize `agent/07_templates/release/RELEASE_NOTES.md`.
+4. **Tagging**: Execute `agent/06_skills/devops/skill_release_tagging.md`.
+5. **Artifact Generation**:
+    - If Docker: Run `agent/06_skills/devops/skill_dockerize.md` in production mode.
+    - If GitHub: Execute `agent/06_skills/devops/skill_github_release_flow.md`.
+6. **Pipeline Monitoring**: Monitor the CI/CD pipeline for completion using `agent/06_skills/devops/skill_ci_pipeline.md`.
+7. **Final State Update**: Update `agent/09_state/PROJECT_STATE.md` to "RELEASED" and `agent/09_state/RELEASE_STATE.md` with the new version link.
+
+## Failure Modes & Recovery
+
+- **Pipeline Failure**: If CI/CD fails mid-release, execute `agent/06_skills/devops/skill_release_tagging.md` rollback procedure.
+- **Critical Post-Release Bug**: If a bug is found immediately, transition to `agent/01_entrypoints/scenarios/scenario_emergency_hotfix.md`.
+
+## Required Gates
+
+- `agent/05_gates/global/gate_global_release.md` (Must Pass).
+- `agent/12_checks/checklists/release_checklist.md` (Must Pass).
 
 ## Related Files
 
-- `05_gates/global/gate_global_release.md`
+- `agent/06_skills/devops/skill_release_tagging.md`
+- `agent/09_state/RELEASE_STATE.md`

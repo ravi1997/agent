@@ -32,4 +32,4 @@ Assesses the current state of code quality, testing debt, and documentation comp
 
 ## Related Files
 
-- `05_gates/global/gate_global_quality.md`
+- `agent/05_gates/global/gate_global_quality.md`

@@ -49,5 +49,5 @@ Rapidly deploying a critical fix to production while minimizing risk and maintai
 
 ## Related Files
 
-- `10_security/vuln_response_playbook.md`
-- `04_workflows/10_release_process.md`
+- `agent/10_security/vuln_response_playbook.md`
+- `agent/04_workflows/10_release_process.md`

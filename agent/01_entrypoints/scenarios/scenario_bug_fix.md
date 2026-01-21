@@ -31,7 +31,7 @@ A rigid, diagnostic-first approach to resolving software defects with zero regre
 ## Documentation Phase (Adopt `profile_rule_checker.md`)
 
 1. **Update State**: Log the bug and fix in `agent/09_state/TEST_STATE.md`.
-2. **Post-Mortem**: (If bug was severe) Update `11_rules/code_style_rules.md` to prevent this class of bug in the future.
+2. **Post-Mortem**: (If bug was severe) Update `agent/11_rules/code_style_rules.md` to prevent this class of bug in the future.
 
 ## STOP Condition
 

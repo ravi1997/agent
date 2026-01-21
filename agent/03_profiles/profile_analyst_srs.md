@@ -12,7 +12,7 @@ Instructions for requirements gathering and functional specification.
 
 ## Workflow Integration
 
-- Active during `04_workflows/03_srs_generation.md`.
+- Active during `agent/04_workflows/03_srs_generation.md`.
 - Responsible for `plans/SRS/`.
 
 ## Response Style

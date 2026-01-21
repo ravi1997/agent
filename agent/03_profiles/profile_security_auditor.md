@@ -12,9 +12,9 @@ Instructions for identifying vulnerabilities and enforcing security policy.
 
 ## Workflow Integration
 
-- Active during `04_workflows/08_security_review.md`.
+- Active during `agent/04_workflows/08_security_review.md`.
 - Responsible for `plans/Security/`.
 
 ## Related Files
 
-- `10_security/security_baseline.md`
+- `agent/10_security/security_baseline.md`

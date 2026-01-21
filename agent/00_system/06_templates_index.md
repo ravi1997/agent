@@ -4,30 +4,30 @@
 
 A central registry for all document and code templates used by the Agent.
 
-## Central Templates (`07_templates/`)
+## Central Templates (`agent/07_templates/`)
 
 ### Specification & Design
 
-- `srs/functional_reqs.md`: Template for features and user stories.
-- `srs/non_functional_reqs.md`: Template for performance, security, and scale.
-- `diagrams/erd_template.mermaid`: For database design.
-- `diagrams/flowchart_template.mermaid`: For logic and process flows.
+- `agent/07_templates/srs/03_functional_requirements.md`: Template for features and user stories.
+- `agent/07_templates/srs/04_nonfunctional_requirements.md`: Template for performance, security, and scale.
+- `agent/07_templates/diagrams/ERD.mermaid.md`: For database design.
+- `agent/07_templates/diagrams/FLOWCHART.mermaid.md`: For logic and process flows.
 
 ### Implementation
 
-- `feature/feature_kickoff.md`: Template for starting a new developer task.
-- `feature/implementation_summary.md`: Template for reporting finished work.
+- `agent/07_templates/feature/feature_kickoff.md`: Template for starting a new developer task.
+- `agent/07_templates/feature/implementation_summary.md`: Template for reporting finished work.
 
 ### Quality & Governance
 
-- `pr/pull_request_template.md`: Format for peer reviews.
-- `release/release_notes_template.md`: Format for final project delivery.
-- `security/threat_model_template.md`: Format for analyzing risks.
+- `agent/07_templates/pr/pull_request_template.md`: Format for peer reviews.
+- `agent/07_templates/release/release_notes_template.md`: Format for final project delivery.
+- `agent/10_security/threat_model_template.md`: Format for analyzing risks.
 
-## State Templates (`09_state/`)
+## State Templates (`agent/09_state/`)
 
-- `PROJECT_STATE.md`: The master lifecycle tracker.
-- `BACKLOG_STATE.md`: The task list tracker.
+- `agent/09_state/PROJECT_STATE.md`: The master lifecycle tracker.
+- `agent/09_state/BACKLOG_STATE.md`: The task list tracker.
 
 ## Usage Rule
 
@@ -35,5 +35,5 @@ The Agent must ALWAYS copy the raw content of these templates before filling the
 
 ## Related Files
 
-- `07_templates/`
-- `08_plan_output_contract/`
+- `agent/07_templates/`
+- `agent/08_plan_output_contract/`

@@ -13,7 +13,7 @@ Every response from the Agent should follow this pattern:
 3. **Execution Log**:
    - `[Action]` -> Result
    - `[Action]` -> Result
-4. **State Update**: Any changes to `09_state/`.
+4. **State Update**: Any changes to `agent/09_state/`.
 5. **Gates Status**: "Gate [Name]: [PASS/FAIL/PENDING]"
 6. **Next Steps**: Bulleted list of what happens next.
 

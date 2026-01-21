@@ -1,29 +1,52 @@
-# Skill: Context Budgeting
+# Skill: Context Budgeting & Modular Activation
 
 ## Purpose
 
-Manages the "token budget" or context window for sub-agents, ensuring that each specialized task has exactly the right amount of information without overloading the LLM.
+Provides a procedure for selecting the minimal necessary set of Agent OS components for a specific task to prevent context bloat and improve model performance.
 
-## Execution Logic
+## Input Contract
 
-1. **Relevance Filtering**:
-   - Limit the sub-agent's view to ONLY the parts of the repository relevant to its role.
-   - Example: A `Tester` doesn't need the full implementation details of the setup script, only the API contracts and the code being tested.
+- **Task Domain**: (e.g., Python Implementation, Node Security Audit).
+- **Current Phase**: (e.g., BOOTSTRAP, SPEC, DEV, RELEASE).
 
-2. **Hierarchical Context**:
-   - **Tier 1 (Mandatory)**: `AGENT_MANIFEST.md`, current task brief, relevant state files.
-   - **Tier 2 (Conditional)**: Corresponding workflow, required templates, immediate dependencies.
-   - **Tier 3 (Excluded)**: Irrelevant sub-agent logs, previous failed attempts, out-of-scope files.
+## Execution Procedure
 
-3. **Context Compression**:
-   - If the codebase is large, use summaries of files instead of full contents for Tier 2 information.
-   - Use "Context Checkpoints" to drop old execution history before spawning a new sub-agent.
+### 1. Identify Core Set (Tier 1)
 
-## Rules
+- Always include:
+  - `agent/AGENT_MANIFEST.md`
+  - `agent/00_system/00_principles.md`
+  - `agent/09_state/PROJECT_STATE.md`
 
-- **Maximum Depth**: Never provide more than 3 levels of directory depth unless explicitly requested.
-- **Reference Only**: If a file is large and only a specific function is needed, use a tool to read only that chunk rather than the whole file.
+### 2. Activate Domain Context (Tier 2)
 
-## Output
+- Based on the detected **Stack** from `agent/02_detection/`:
+  - **If Python**: Activate `agent/11_rules/stack_rules/python_rules.md` and `agent/05_gates/by_stack/python/`.
+  - **If Node**: Activate `agent/11_rules/stack_rules/node_rules.md` and `agent/05_gates/by_stack/node/`.
+  - **If C++**: Activate `agent/11_rules/stack_rules/cpp_rules.md` and `agent/05_gates/by_stack/cpp/`.
+  - Repeat for all supported stacks.
 
-- Log context allocation in `plans/Orchestration/bootstrap_log.md`.
+### 3. Activate Workflow Context (Tier 3)
+
+- Load exactly ONE workflow file from `agent/04_workflows/` matching the current task.
+- Load exactly ONE profile from `agent/03_profiles/`.
+
+### 4. Lazy-Load Resources
+
+- **Skills**: Do not load the skill index. Load only the specific MD file from `agent/06_skills/` required for the current step.
+- **Templates**: Load the template ONLY when the "Plan Output Contract" requires a specific file creation.
+
+## Stop Conditions
+
+- Total "Knowledge Base" files loaded in context must not exceed 10 MD files at a time.
+- Context window usage for Agent OS rules must be < 15% of total capacity.
+
+## Output Contract
+
+- **Context Config**: List of active files for the current sub-agent session.
+- **Budget Report**: Number of tokens/files dedicated to system logic vs. project code.
+
+## Related Files
+
+- `agent/00_system/08_context_management.md`
+- `agent/00_system/11_prompt_router.md`

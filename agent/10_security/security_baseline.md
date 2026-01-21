@@ -15,4 +15,4 @@ Standard security requirements for all projects managed by this Agent.
 ## Enforcement
 
 - Manual audit via `profile_security_auditor.md`.
-- Automated scan via `06_skills/security/`.
+- Automated scan via `agent/06_skills/security/`.

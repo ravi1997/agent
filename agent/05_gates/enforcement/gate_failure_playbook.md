@@ -18,4 +18,4 @@ Standard operating procedure when a Gate (Quality, Security, etc.) yields a FAIL
 
 ## Related Files
 
-- `00_system/04_error_handling.md`
+- `agent/00_system/04_error_handling.md`

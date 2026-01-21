@@ -42,5 +42,5 @@ Handling situations where the project depends on a third-party API that becomes 
 
 ## Related Files
 
-- `10_security/threat_model_template.md` (for supply chain risks)
-- `06_skills/testing/skill_discover_edge_cases.md`
+- `agent/10_security/threat_model_template.md` (for supply chain risks)
+- `agent/06_skills/testing/skill_discover_edge_cases.md`

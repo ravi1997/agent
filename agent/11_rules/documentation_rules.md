@@ -11,4 +11,4 @@
 
 ## 3. Structure
 
-- Follow the templates in `07_templates/`.
+- Follow the templates in `agent/07_templates/`.

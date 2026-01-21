@@ -37,5 +37,5 @@ Handling situations where the SRS contains contradictory requirements or when st
 
 ## Related Files
 
-- `04_workflows/03_srs_generation.md`
-- `00_system/03_decision_policy.md`
+- `agent/04_workflows/03_srs_generation.md`
+- `agent/00_system/03_decision_policy.md`

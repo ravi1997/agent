@@ -33,7 +33,7 @@ Managing different configurations for development, staging, and production envir
 
 ## Security Phase (Adopt `profile_security_auditor.md`)
 
-1. **Secret Audit**: Run `06_skills/security/skill_scrub_secrets.md` to ensure no real secrets are committed.
+1. **Secret Audit**: Run `agent/06_skills/security/skill_scrub_secrets.md` to ensure no real secrets are committed.
 2. **Access Control**: Document who has access to production secrets in `plans/Security/ACCESS_CONTROL.md`.
 3. **Rotation Policy**: Define how often secrets should be rotated.
 
@@ -50,5 +50,5 @@ Managing different configurations for development, staging, and production envir
 
 ## Related Files
 
-- `10_security/secrets_policy.md`
-- `10_security/data_classification.md`
+- `agent/10_security/secrets_policy.md`
+- `agent/10_security/data_classification.md`

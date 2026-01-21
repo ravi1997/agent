@@ -11,7 +11,7 @@ Integrating with or refactoring legacy codebases that lack tests, documentation,
 
 ## Archaeology Phase (Adopt `profile_rule_checker.md`)
 
-1. **Code Reading**: Use `06_skills/knowledge_extraction/skill_extract_context.md` to map the legacy code structure.
+1. **Code Reading**: Use `agent/06_skills/knowledge_extraction/skill_extract_context.md` to map the legacy code structure.
 2. **Behavior Capture**: Run the legacy code with various inputs and document the outputs (characterization testing).
 3. **Dependency Audit**: Identify all external libraries, especially deprecated or unmaintained ones.
 4. **Risk Assessment**: Flag sections of code that are:
@@ -44,5 +44,5 @@ Integrating with or refactoring legacy codebases that lack tests, documentation,
 
 ## Related Files
 
-- `06_skills/implementation/skill_surgical_refactor.md`
-- `04_workflows/02_repo_audit_and_baseline.md`
+- `agent/06_skills/implementation/skill_surgical_refactor.md`
+- `agent/04_workflows/02_repo_audit_and_baseline.md`

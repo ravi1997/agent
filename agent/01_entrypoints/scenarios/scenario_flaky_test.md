@@ -49,5 +49,5 @@ Diagnosing and fixing tests that pass/fail inconsistently (non-deterministic beh
 
 ## Related Files
 
-- `11_rules/testing_rules.md`
-- `06_skills/testing/skill_discover_edge_cases.md`
+- `agent/11_rules/testing_rules.md`
+- `agent/06_skills/testing/skill_discover_edge_cases.md`
