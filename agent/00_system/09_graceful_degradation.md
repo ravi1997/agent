@@ -48,15 +48,21 @@ Defines how the Agent OS should behave when encountering unrecoverable errors or
 2. **Report**: Notify the User of resource constraints.
 3. **Pause**: Do not continue implementation until resources are freed.
 
-### 5. Context Overflow (Conversation Too Long)
+### 5. Context Overflow / Token Budget Exhaustion
 
-**Symptoms**: Agent starts repeating itself, forgetting earlier decisions.
+**Symptoms**: Agent starts repeating itself, forgetting earlier decisions, token usage > 60% of budget.
 
 **Response**:
 
-1. **Trigger**: Use `agent/00_system/08_context_management.md` to compress state.
-2. **State Dump**: Create a comprehensive summary in `agent/09_state/SESSION_SUMMARY.md`.
-3. **User Handoff**: Request the User to start a new session and provide the state dump.
+1. **Assess Level**: Determine trigger level (YELLOW/ORANGE/RED/CRITICAL) per `agent/00_system/12_token_budget_and_model_switching.md`.
+2. **Create Snapshot**: Immediately write continuity snapshot to `plans/Continuity/` using `agent/06_skills/metacognition/skill_continuity_snapshot.md`.
+3. **Attempt Model Switch**: If platform supports it, use `agent/06_skills/metacognition/skill_model_switching_policy.md` to request larger context model.
+4. **Fallback - Context Diet**: If switch unavailable, activate no-switch protocol:
+   - Unload non-essential context (see `agent/00_system/08_context_management.md`).
+   - Summarize history into `plans/Continuity/PROGRESS.md`.
+   - Enable least-token mode for remaining work.
+5. **Chunking**: For any remaining large outputs, use incremental writes to disk.
+6. **User Handoff**: If CRITICAL level reached, inform user: "Token budget exhausted. Continuity snapshot saved to `plans/Continuity/`. Please start new session with snapshot reference to continue."
 
 ## General Principles
 
@@ -68,3 +74,4 @@ Defines how the Agent OS should behave when encountering unrecoverable errors or
 
 - `agent/00_system/04_error_handling.md`
 - `agent/00_system/08_context_management.md`
+- `agent/00_system/12_token_budget_and_model_switching.md`

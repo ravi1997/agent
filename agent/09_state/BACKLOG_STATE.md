@@ -6,8 +6,8 @@
 
 | ID | Task | Priority | Status | Assigned |
 |---|---|---|---|---|
-| T-01 | Create project structure | High | TODO | Implementer |
-| T-02 | Setup basic CLI | Medium | TODO | Implementer |
+| T-01 | Create project structure | High | PENDING | Implementer |
+| T-02 | Setup basic CLI | Medium | PENDING | Implementer |
 
 ## Progress
 

@@ -18,6 +18,12 @@ The primary execution engine for building validated, high-quality features.
 
 ## Procedure (Adopt `agent/03_profiles/profile_implementer.md`)
 
+### Phase 0: Token Risk Check
+
+1. **Assess Token Budget**: Check current token usage per `agent/00_system/12_token_budget_and_model_switching.md`.
+2. **Risk Evaluation**: If usage > 60% (YELLOW), create continuity snapshot using `agent/06_skills/metacognition/skill_continuity_snapshot.md`.
+3. **Chunking Plan**: If feature is large (> 500 lines), plan to implement in chunks with incremental writes.
+
 ### Phase 1: Scaffolding & Design
 
 1. **Kickoff**: Update `agent/09_state/BACKLOG_STATE.md` set Task to "In Progress".
@@ -39,7 +45,8 @@ The primary execution engine for building validated, high-quality features.
     - Create test spec using `agent/07_templates/feature/TEST_SPEC.md`.
     - Write unit tests using `agent/06_skills/testing/skill_unit_tests.md`.
     - **Recursion**: If tests fail, fix before proceeding.
-4. **Clean Code Audit**: Run `agent/11_rules/code_style_rules.md`.
+4. **Token Check**: If token usage > 75% (ORANGE), update `plans/Continuity/PROGRESS.md` with current state.
+5. **Clean Code Audit**: Run `agent/11_rules/code_style_rules.md`.
 
 ### Phase 3: Recursive Verification (Adopt `agent/03_profiles/profile_tester.md`)
 
@@ -54,13 +61,15 @@ The primary execution engine for building validated, high-quality features.
 1. **Documentation**: Update README and API docs using `agent/11_rules/documentation_rules.md`.
 2. **State Sync**: Update `agent/09_state/PROJECT_STATE.md` and `agent/09_state/BACKLOG_STATE.md` to "DONE".
 3. **Summary**: Generate `agent/07_templates/feature/implementation_summary.md`.
-4. **Self-Audit**: Run `agent/06_skills/metacognition/skill_self_audit.md`.
+4. **Continuity Update**: If snapshot was created, update `plans/Continuity/PROGRESS.md` to mark feature complete.
+5. **Self-Audit**: Run `agent/06_skills/metacognition/skill_self_audit.md`.
 
 ## Failure Modes & Handling
 
 - **Build Failure**: Consult `agent/05_gates/enforcement/gate_failure_playbook.md`.
 - **Design Drift**: If implementation deviates from SRS, revert and re-plan.
 - **Logic Hole**: If a recurring error is found, log in `agent/14_known_issues/`.
+- **Token Budget Exhausted**: Create final snapshot in `plans/Continuity/`, inform user to resume in new session.
 
 ## Mandatory Gates
 
@@ -76,7 +85,10 @@ The primary execution engine for building validated, high-quality features.
 
 ## Related Files
 
+- `agent/00_system/12_token_budget_and_model_switching.md`
+- `agent/06_skills/metacognition/skill_continuity_snapshot.md`
 - `agent/11_rules/code_style_rules.md`
 - `agent/05_gates/global/gate_global_quality.md`
 - `agent/06_skills/metacognition/skill_self_audit.md`
 - `agent/09_state/BACKLOG_STATE.md`
+- `plans/Continuity/PROGRESS.md`

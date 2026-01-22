@@ -15,6 +15,7 @@ All output files MUST be saved to these exact relative paths in the project root
 - `plans/Release/`: Release notes and review summaries.
 - `plans/Questions/`: Questionnaires for the User.
 - `plans/Orchestration/`: Task decomposition and orchestrator state.
+- `plans/Continuity/`: Session snapshots for token budget management and recovery.
 
 ## Forbidden Locations
 

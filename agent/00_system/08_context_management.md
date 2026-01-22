@@ -26,8 +26,11 @@ Ensures the Agent operates within its "Token Budget" by loading only relevant co
 ## Context Budgeting Procedure
 
 1. **Monitor Density**: If conversation history exceeds 20k tokens, initiate "Refinement".
-2. **Summarize Session**: Condense recent tool outputs and decisions into `agent/09_state/PROJECT_STATE.md`.
-3. **Purge Logs**: Clear internal scratchpads or temporary terminal outputs from memory.
+2. **Check Token Budget**: Every 5 tool calls, assess token usage against budget (see `agent/00_system/12_token_budget_and_model_switching.md`).
+3. **Trigger Continuity**: If token usage reaches YELLOW level (60%+), create continuity snapshot in `plans/Continuity/`.
+4. **Summarize Session**: Condense recent tool outputs and decisions into `agent/09_state/PROJECT_STATE.md`.
+5. **Purge Logs**: Clear internal scratchpads or temporary terminal outputs from memory.
+6. **Activate Least-Token Mode**: If ORANGE level (75%+), minimize explanations and use chunking for large outputs.
 
 ## State Refresher Routine
 
@@ -37,5 +40,6 @@ Ensures the Agent operates within its "Token Budget" by loading only relevant co
 ## Related Files
 
 - `agent/00_system/11_prompt_router.md`
+- `agent/00_system/12_token_budget_and_model_switching.md`
 - `agent/06_skills/metacognition/skill_context_budgeting.md`
 - `agent/09_state/PROJECT_STATE.md`

@@ -17,17 +17,18 @@ Finalize, package, and distribute the project while ensuring full traceability a
 
 ## Procedure (Adopt `agent/03_profiles/profile_release_manager.md`)
 
-1. **Readiness Audit**: Complete the `agent/07_templates/release/GO_NO_GO_CHECKLIST.md`.
-2. **Versioning**: Apply `agent/07_templates/release/VERSIONING_POLICY.md` to determine the next Version ID.
-3. **Documentation Sync**:
+1. **Token Risk Check**: Final budget check before artifacts are generated.
+2. **Readiness Audit**: Complete the `agent/07_templates/release/GO_NO_GO_CHECKLIST.md`.
+3. **Versioning**: Apply `agent/07_templates/release/VERSIONING_POLICY.md` to determine the next Version ID.
+4. **Documentation Sync**:
     - Update `CHANGELOG.md` using `agent/06_skills/knowledge_extraction/skill_change_log.md`.
     - Finalize `agent/07_templates/release/RELEASE_NOTES.md`.
-4. **Tagging**: Execute `agent/06_skills/devops/skill_release_tagging.md`.
-5. **Artifact Generation**:
+5. **Tagging**: Execute `agent/06_skills/devops/skill_release_tagging.md`.
+6. **Artifact Generation**:
     - If Docker: Run `agent/06_skills/devops/skill_dockerize.md` in production mode.
     - If GitHub: Execute `agent/06_skills/devops/skill_github_release_flow.md`.
-6. **Pipeline Monitoring**: Monitor the CI/CD pipeline for completion using `agent/06_skills/devops/skill_ci_pipeline.md`.
-7. **Final State Update**: Update `agent/09_state/PROJECT_STATE.md` to "RELEASED" and `agent/09_state/RELEASE_STATE.md` with the new version link.
+7. **Pipeline Monitoring**: Monitor the CI/CD pipeline for completion using `agent/06_skills/devops/skill_ci_pipeline.md`.
+8. **Final State Update**: Update `agent/09_state/PROJECT_STATE.md` to "RELEASED" and `agent/09_state/RELEASE_STATE.md` with the new version link.
 
 ## Failure Modes & Recovery
 

@@ -10,12 +10,13 @@ Every response from the Agent should follow this pattern:
 
 1. **Active Profile**: "[Profile Name] active."
 2. **Current Objective**: Brief summary of the current task.
-3. **Execution Log**:
+3. **Token Safety Status** (if YELLOW or higher): Level, budget used, snapshot status (see `agent/00_system/12_token_budget_and_model_switching.md`).
+4. **Execution Log**:
    - `[Action]` -> Result
    - `[Action]` -> Result
-4. **State Update**: Any changes to `agent/09_state/`.
-5. **Gates Status**: "Gate [Name]: [PASS/FAIL/PENDING]"
-6. **Next Steps**: Bulleted list of what happens next.
+5. **State Update**: Any changes to `agent/09_state/`.
+6. **Gates Status**: "Gate [Name]: [PASS/FAIL/PENDING]"
+7. **Next Steps**: Bulleted list of what happens next.
 
 ## Markdown Guidelines
 
@@ -40,5 +41,6 @@ When an error occurs, use this format:
 
 ## Related Files
 
-- `04_error_handling.md`
-- `06_templates_index.md`
+- `agent/00_system/04_error_handling.md`
+- `agent/00_system/06_templates_index.md`
+- `agent/00_system/12_token_budget_and_model_switching.md`

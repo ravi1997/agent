@@ -16,15 +16,16 @@ Exhaustive verification of the system's correctness using automated and manual v
 
 ## Procedure (Adopt `agent/03_profiles/profile_tester.md`)
 
-1. **Isolation**: Run `agent/06_skills/testing/skill_unit_tests.md` on modified files.
-2. **Integration**: Execute `agent/06_skills/testing/skill_integration_tests.md` to verify component boundaries.
-3. **Environmental Validation**:
+1. **Token Risk Check**: Assess budget. Large test suites may require chunking of logs.
+2. **Isolation**: Run `agent/06_skills/testing/skill_unit_tests.md` on modified files.
+3. **Integration**: Execute `agent/06_skills/testing/skill_integration_tests.md` to verify component boundaries.
+4. **Environmental Validation**:
     - If Docker: Run `agent/06_skills/devops/skill_compose_local_dev.md` and run tests within the isolated stack.
-4. **Regression Suite**: Run the full project test suite. Log any regressions in `agent/14_known_issues/`.
-5. **CI Validation**: Run `agent/06_skills/devops/skill_github_actions_ci.md` steps locally to anticipate pipeline failures.
-6. **Edge Case Hunt**: Run `agent/06_skills/testing/skill_discover_edge_cases.md` and implement tests for detected gaps.
-7. **Performance Check**: Verify NON-FUNCTIONAL requirements from SRS.
-8. **Gate Sign-off**: Verify `agent/05_gates/global/gate_global_quality.md`.
+5. **Regression Suite**: Run the full project test suite. Log any regressions in `agent/14_known_issues/`.
+6. **CI Validation**: Run `agent/06_skills/devops/skill_github_actions_ci.md` steps locally to anticipate pipeline failures.
+7. **Edge Case Hunt**: Run `agent/06_skills/testing/skill_discover_edge_cases.md` and implement tests for detected gaps.
+8. **Performance Check**: Verify NON-FUNCTIONAL requirements from SRS.
+9. **Gate Sign-off**: Verify `agent/05_gates/global/gate_global_quality.md`.
 
 ## Failure Modes & Recovery
 

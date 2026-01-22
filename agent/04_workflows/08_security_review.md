@@ -17,13 +17,14 @@ Systematic identification and mitigation of vulnerabilities, secrets leakage, an
 
 ## Procedure (Adopt `agent/03_profiles/profile_security_auditor.md`)
 
-1. **Secret Scrubbing**: Run `agent/06_skills/security/skill_scrub_secrets.md`. Scrutinize logs and commit history.
-2. **Dependency Audit**: Execute `agent/06_skills/security/skill_dependency_audit.md`. Identify "High" or "Critical" CVEs.
-3. **Threat Modeling**: If new features were added, update `agent/10_security/threat_model_template.md` using `agent/06_skills/security/skill_threat_model.md`.
-4. **Static Analysis**: Run stack-specific security gates (e.g., `agent/05_gates/by_stack/python/gate_python_security.md`).
-5. **Policy Validation**: Check compliance with `agent/10_security/secrets_policy.md`.
-6. **Hardening**: Apply mitigations from `agent/06_skills/security/skill_hardening.md`.
-7. **Gate Validation**: MUST ensure 100% pass on `agent/05_gates/global/gate_global_security.md`.
+1. **Token Risk Check**: Assess budget. Security audits often involve high context usage.
+2. **Secret Scrubbing**: Run `agent/06_skills/security/skill_scrub_secrets.md`. Scrutinize logs and commit history.
+3. **Dependency Audit**: Execute `agent/06_skills/security/skill_dependency_audit.md`. Identify "High" or "Critical" CVEs.
+4. **Threat Modeling**: If new features were added, update `agent/10_security/threat_model_template.md` using `agent/06_skills/security/skill_threat_model.md`.
+5. **Static Analysis**: Run stack-specific security gates (e.g., `agent/05_gates/by_stack/python/gate_python_security.md`).
+6. **Policy Validation**: Check compliance with `agent/10_security/secrets_policy.md`.
+7. **Hardening**: Apply mitigations from `agent/06_skills/security/skill_hardening.md`.
+8. **Gate Validation**: MUST ensure 100% pass on `agent/05_gates/global/gate_global_security.md`.
 
 ## Failure Modes & Recovery
 

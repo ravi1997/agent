@@ -18,7 +18,7 @@ To Translate requirements into visual designs, wireframes, and prototypes before
 ### 3.1. Wireframing
 
 - **Action**: Create low-fidelity wireframes for key screens.
-- **Reference**: `agent/09_templates/DIAGRAM_TEMPLATE.md` (Mermaid/ASCII).
+- **Reference**: `agent/07_templates/diagrams/DIAGRAM_TEMPLATE.md` (Mermaid/ASCII).
 
 ### 3.2. Visual Design
 

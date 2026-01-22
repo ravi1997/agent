@@ -25,6 +25,11 @@
 | RULE-11 | Rules | Universal constraints for code and comms. |
 | CHK-12 | Checks | Detailed binary validation lists. |
 | EX-13 | Examples | Training and reference data. |
+| KI-14 | Known Issues | Self-learning incident database. |
+| THC-15 | Tech Hard Cases | Stack-specific recovery patterns. |
+| RP-16 | Recovery Playbooks | Incident response procedures. |
+| CAV-17 | Caveats | Known limitations and warnings. |
+| DIAG-18 | Diagnostics | Health check and validation tools. |
 
 ## Lifecycle States
 

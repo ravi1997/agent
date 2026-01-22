@@ -15,13 +15,16 @@ Defines how the Agent reacts to tool failures, environment issues, and logic err
   3. Attempt 1 automated fix (e.g., missing dependency install).
   4. If failure persists, escalate to the User with the full log.
 
-### 2. Context Overflow
+### 2. Context Overflow / Token Budget Exhaustion
 
-- **Symptoms**: AI starts losing track of earlier instructions or state.
+- **Symptoms**: AI starts losing track of earlier instructions or state, token usage > 60% of budget.
 - **Procedure**:
-  1. Trigger a "State Refresh".
-  2. Summarize `agent/09_state/` into a single "Context Shot".
-  3. Close unnecessary files/terminals.
+  1. Assess trigger level per `agent/00_system/12_token_budget_and_model_switching.md`.
+  2. Create continuity snapshot in `plans/Continuity/`.
+  3. Attempt model switch if platform supports it.
+  4. If unavailable, activate context diet and least-token mode.
+  5. Use chunking for any remaining large outputs.
+  6. If CRITICAL, save final snapshot and request user to start new session.
 
 ### 3. Infinite Loops
 
@@ -43,8 +46,10 @@ Defines how the Agent reacts to tool failures, environment issues, and logic err
 - `E-DET-001`: Stack detection failed (Too ambiguous).
 - `E-GATE-500`: Gate failure (Quality threshold not met).
 - `E-SEC-666`: Security violation (Leak detected).
+- `E-TOKEN-999`: Token budget exhausted (Context overflow).
 
 ## Related Files
 
-- `04_error_handling.md`
-- `05_gate_failure_playbook.md`
+- `agent/00_system/04_error_handling.md`
+- `agent/00_system/12_token_budget_and_model_switching.md`
+- `agent/05_gates/enforcement/gate_failure_playbook.md`

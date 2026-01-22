@@ -17,6 +17,7 @@ Standardized discovery process to transform a vague USER_REQUEST into a clear, s
 
 ## Procedure (Adopt `agent/03_profiles/profile_analyst_srs.md`)
 
+0. **Token Risk Check**: Assess current token budget per `agent/00_system/12_token_budget_and_model_switching.md`. If > 60%, create snapshot.
 1. **Inventory**: Run a recursive scan and file count. Use `agent/06_skills/knowledge_extraction/skill_discover_monorepo.md` if multiple packages are found.
 2. **Detection**: Execute `agent/02_detection/` to identify the primary stack and DevOps presence.
 3. **Baseline Audit**:
@@ -46,5 +47,6 @@ Standardized discovery process to transform a vague USER_REQUEST into a clear, s
 
 ## Related Files
 
+- `agent/00_system/12_token_budget_and_model_switching.md`
 - `agent/02_detection/detect_stack_signals.md`
 - `agent/09_state/PROJECT_STATE.md`

@@ -9,6 +9,7 @@ A central point for all binary validation lists and scoring rubrics.
 - `pr_review_checklist.md`: Manual steps for a reviewer.
 - `deployment_checklist.md`: Steps before pushing to prod.
 - `onboarding_checklist.md`: Steps when a new developer joins.
+- `token_safety_checklist.md`: Steps to prevent context exhaustion.
 
 ## Rubrics (`rubrics/`)
 
