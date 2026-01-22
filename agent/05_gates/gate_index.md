@@ -29,3 +29,10 @@
 - `agent/05_gates/enforcement/gate_failure_playbook.md`: What to do when a gate fails.
 - `agent/05_gates/enforcement/gate_exception_policy.md`: Rules for bypassing a gate (rare).
 - `agent/05_gates/enforcement/gate_signoff_checklist.md`: The binary "Ready" signal.
+
+## Checklist Add-Ons (New)
+
+- `agent/12_checks/checklists/cpp_build_release_checklist_addon.md`: Release/build gate for C++ (toolchain/ABI/packaging).
+- `agent/12_checks/checklists/python_packaging_checklist_addon.md`: Packaging gate for Python (lock, build, security).
+- `agent/12_checks/checklists/flutter_release_checklist_addon.md`: Release gate for Flutter (SDK pinning, signing, assets, perf).
+- `agent/12_checks/checklists/static_web_accessibility_checklist_addon.md`: Accessibility gate for static web (WCAG, focus, contrast).

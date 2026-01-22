@@ -20,3 +20,8 @@ Central authority for all coding and behavioral standards.
 - `python.md`
 - `javascript.md`
 - `typescript.md`
+- `stack_rules/python_flask_addon.md` (Flask-specific add-on)
+
+## Caveats & Prevention
+
+- See `agent/17_caveats/INDEX.md` for tech-specific caveats and footguns linked to hard cases and Issue-Key usage.

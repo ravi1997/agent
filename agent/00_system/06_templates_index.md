@@ -23,6 +23,7 @@ A central registry for all document and code templates used by the Agent.
 - `agent/07_templates/pr/pull_request_template.md`: Format for peer reviews.
 - `agent/07_templates/release/release_notes_template.md`: Format for final project delivery.
 - `agent/10_security/threat_model_template.md`: Format for analyzing risks.
+- `agent/14_known_issues/KI_HARD_CASE_TEMPLATE.md`: Template for documenting hard-case incidents with Issue-Key mapping.
 
 ## State Templates (`agent/09_state/`)
 
